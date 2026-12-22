@@ -1,0 +1,11 @@
+{
+ "deals": 2000,
+ "calls per deal": 6.4995,
+ "settled answers that were wrong": 0,
+ "harmless calls that mattered": 0,
+ "deals resting on a single call": 1035,
+ "checks needed": {
+  "in the order they're listed": 3.849,
+  "most at stake first": 2.7905
+ }
+}

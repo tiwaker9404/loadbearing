@@ -1,0 +1,19 @@
+{
+  "name": "Cedar Ridge Heating",
+  "minimum": 1.25,
+  "facts": {
+    "Net income": 96400,
+    "Interest": 11200,
+    "Depreciation": 52300,
+    "Seller's salary": 142000
+  },
+  "calls": [
+    {"name": "Buyer's salary", "used": -78000, "cautious": -95000, "source": "Buyer's estimate"},
+    {"name": "Legal fees, called one-time", "used": 21500, "source": "General ledger"},
+    {"name": "Seller's sister on payroll", "used": 16500, "cautious": 6500, "source": "W-2"},
+    {"name": "Truck repair, called one-time", "used": 9800, "source": "Invoice"},
+    {"name": "Seller's health insurance", "used": 8900, "source": "Premium statement"},
+    {"name": "Seller's phone plan", "used": 2900, "source": ""}
+  ],
+  "loans": [{"amount": 1350000, "rate": 0.1025, "years": 10}]
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What this loan rests on</title>
+<meta name="claude:search" content="A demo of loadbearing, a tool that shows a loan underwriter which judgement calls in a small business loan file could change the approval, and which can't. Includes an interactive made-up SBA business purchase with a debt coverage minimum of 1.25.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4fa,#11132b);--card:light-dark(#fff,#1c1f42);--ink:light-dark(#171a45,#eceefc);--soft:light-dark(#565a85,#b3b7dc);--line:light-dark(#cfd2e8,#3a3e70);--blue:light-dark(#2b35c8,#8f9aff);--sun:#ffc928;--bad:light-dark(#b3123f,#ff8fa9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:auto;padding:46px 20px 64px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1;font-weight:800;font-stretch:88%;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.12;font-weight:750;font-stretch:90%;margin:0 0 12px;text-wrap:balance}
+p{max-width:64ch;margin:0 0 14px}section{margin-top:58px}
+#rule{border:0;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px}
+#rule legend{font-weight:650;padding:0;margin-bottom:4px}
+#rule label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input[type=radio]{accent-color:var(--blue);width:20px;height:20px;margin:0}
+#gauge{margin:22px 0 0;position:sticky;top:0;background:var(--bg);padding:14px 0 16px;z-index:2}
+#verdict{font-size:clamp(20px,2.6vw,26px);line-height:1.25;font-weight:700;margin:0 0 14px;max-width:none}
+#verdict.bad{color:var(--bad)}
+.beam{position:relative;height:46px;background:var(--line)}
+#fill{position:absolute;inset:0 auto 0 0;background:var(--blue);transition:width .35s}
+#fill.bad{background:var(--bad)}
+#min{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;background:var(--sun);outline:1px solid #171a45;transition:left .35s}
+.nums{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;margin-top:14px;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:8px 0 0;padding:0}
+#calls li{display:grid;grid-template-columns:minmax(0,1fr) 11.5em auto;gap:6px 22px;align-items:center;background:var(--card);padding:14px 18px;margin-top:6px;border-left:8px solid var(--line)}
+#calls li.alone{border-left-color:var(--sun)}#calls li.group{border-left-color:var(--blue)}
+#calls b{display:block;font-weight:650;line-height:1.3}#calls small{font-size:15px;color:var(--soft)}
+#calls em{font-style:normal;font-weight:650;font-size:15px;line-height:1.3}
+.two{display:flex}
+.two button{font:inherit;font-size:15px;font-weight:650;min-height:44px;padding:6px 14px;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.two button+button{border-left:0}.two button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#reset{font:inherit;font-weight:650;min-height:44px;padding:6px 0;margin-top:10px;background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:20px 0;max-width:46rem}
+dt{font-weight:750;font-size:22px;line-height:1.25;text-align:right;font-variant-numeric:tabular-nums}dd{margin:0}
+a{color:inherit}
+@media(max-width:700px){#calls li{grid-template-columns:minmax(0,1fr)}#calls em:empty{display:none}#gauge{padding:10px 0 12px}.beam{height:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>This loan passes. Two lines could sink it.</h1>
+<p>A buyer wants $1.35 million to buy a heating company. On paper, the company’s cash flow covers the loan payments 1.31 times. But that number is built on six judgement calls. loadbearing shows the underwriter which ones the approval rests on.</p>
+<p>The deal is made up. The 1.25 minimum is <a href="https://starfieldsmith.com/2026/09/best-practices-change-of-ownership-transactions-under-sop-50-10-8-1-what-sba-lenders-need-to-know/">the SBA’s for a first purchase</a> since October 1, 2026. Before that <a href="https://joinaccredited.com/blog/sba-sop-50-10-8-1-acquisition-rules">it was 1.15</a>.</p>
+<fieldset id="rule"><legend>Minimum coverage</legend>
+<label><input type="radio" name="min" value="1.25" checked>1.25, today’s rule</label><label><input type="radio" name="min" value="1.15">1.15, the old rule</label></fieldset>
+<div id="gauge"><p id="verdict" role="status"></p><div class="beam"><div id="fill"></div><div id="min"></div></div><div class="nums"><span id="have"></span><span id="need"></span></div></div>
+<p>Play the underwriter. Allow each line, or cut it to the cautious amount.</p>
+<ul id="calls"></ul><button id="reset">Start over</button>
+
+<section><h2>Knowing when to stop</h2>
+<p>If an AI prepares the file, the person reviewing it needs to know where to look. Reading every line with the same care is slow, and it hides the ones that matter. Once nothing left can change the answer, loadbearing says so.</p>
+<p>I ran it on 2,000 made-up deals, with six or seven calls each:</p>
+<dl><dt>2.8</dt><dd>checks on average before the answer was settled, starting with the most dollars at stake</dd>
+<dt>3.8</dt><dd>checks when going down the list in order</dd>
+<dt>0</dt><dd>settled answers that turned out wrong</dd></dl>
+<p>The zero is the part I’d rely on, because it follows from the arithmetic, as long as each real amount falls between the one in the file and the cautious one. The savings depend on the deals, and these are invented.</p></section>
+
+<section><h2>What it can’t tell you</h2>
+<p>It doesn’t decide whether a legal bill was really one-time. A person does. It also trusts the cautious amounts it’s given, so a careless one gives a careless answer. And it only looks at coverage. Credit history, collateral and the other SBA rules are separate.</p>
+<p>Built by Ashwin.</p></section>
+</main><script>
+{const $=i=>document.getElementById(i),deal=/*DEAL*/null;let picks={},minimum=1.25;
+const cents=x=>Math.round(x*100)/100,usd=x=>'$'+Math.round(Math.abs(x)).toLocaleString('en-US'),stake=c=>cents(c.used-c.cautious);
+// Same rule as loadbearing/rests.py: find every smallest set of open calls that uses up more than the room.
+function restsOn(picks,minimum){
+  let cash=deal.cash;const left=[];
+  deal.calls.forEach((c,i)=>{if(picks[i]==='cut')cash-=stake(c);else if(!picks[i])left.push(i)});
+  const room=cents(cash-minimum*deal.payments);if(room<0)return{cash,room,passes:false,settled:true,sets:[],left};
+  const masks=[...Array(1<<left.length).keys()].slice(1).sort((a,b)=>bits(a)-bits(b)),found=[];
+  for(const m of masks){if(found.some(f=>(f&m)===f))continue;if(cents(left.reduce((t,i,k)=>t+(m>>k&1?stake(deal.calls[i]):0),0))>room)found.push(m)}
+  return{cash,room,passes:true,settled:!found.length,sets:found.map(m=>left.filter((_,k)=>m>>k&1)),left};
+}
+function bits(n){let c=0;for(;n;n&=n-1)c++;return c}
+window.restsOn=restsOn;
+deal.calls.forEach((c,i)=>{const li=document.createElement('li');
+  li.innerHTML=`<div><b></b><small></small></div><em></em><div class="two"><button data-v="ok">Allow</button><button data-v="cut">Cut</button></div>`;
+  li.querySelector('b').textContent=c.name;
+  li.querySelector('small').textContent=(c.used<0?`Counted as a cost of ${usd(c.used)}, cautious ${usd(c.cautious)}`:`Adds ${usd(c.used)}, cautious ${c.cautious?usd(c.cautious):'nothing'}`)+`. ${c.source?`From: ${c.source.toLowerCase().replace('w-2','W-2')}`:'No document in the file'}.`;
+  li.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-label',`${b.textContent} ${c.name}`);b.onclick=()=>{picks[i]===b.dataset.v?delete picks[i]:picks[i]=b.dataset.v;draw();window.claude?.hot?.snapshot?.(()=>({picks,minimum}))}});
+  $('calls').append(li)});
+function draw(){const a=restsOn(picks,minimum),need=minimum*deal.payments,ratio=a.cash/deal.payments,alone=a.sets.filter(s=>s.length===1).map(s=>s[0]),scale=deal.cash*1.06;
+  $('verdict').className=$('fill').className=a.passes?'':'bad';
+  $('verdict').textContent=!a.passes?'It fails. Nothing left can bring it back.':a.settled?(a.left.length?'It passes, and nothing left can change that. You can stop checking.':'It passes, with every line checked.'):alone.length?`It passes, but ${['','one line','two lines','three lines'][alone.length]||alone.length+' lines'} could sink it alone.`:'It passes. No single line can sink it, but some could together.';
+  $('fill').style.width=a.cash/scale*100+'%';$('min').style.left=need/scale*100+'%';
+  $('have').textContent=`Cash flow ${usd(a.cash)}, or ${(Math.floor(ratio*100+1e-9)/100).toFixed(2)} times the payments`;
+  $('need').textContent=`${usd(a.room)} ${a.passes?'above':'below'} the minimum`;
+  [...$('calls').children].forEach((li,i)=>{const open=!picks[i],one=alone.includes(i),some=a.sets.some(s=>s.includes(i));
+    li.className=!open?'':one?'alone':some?'group':'';
+    li.querySelector('em').textContent=!open?'':one?'Can sink it alone':some?'Can sink it with others':'Can’t change the answer';
+    li.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',picks[i]===b.dataset.v))});
+}
+document.querySelectorAll('[name=min]').forEach(r=>r.onchange=()=>{minimum=+r.value;draw();window.claude?.hot?.snapshot?.(()=>({picks,minimum}))});
+$('reset').onclick=()=>{picks={};draw()};
+draw();window.claude?.hot?.ready?.(d=>{if(d?.picks){picks=d.picks;minimum=d.minimum;document.querySelector(`[name=min][value="${minimum}"]`).checked=true;draw()}});
+}
+</script></body></html>
